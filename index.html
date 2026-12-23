@@ -368,6 +368,13 @@
   .form .full{grid-column:1/-1}
   @media (max-width:420px){.form{grid-template-columns:1fr}}
   .field{position:relative}
+  .care-check{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border:2px dashed var(--gold);border-radius:14px;padding:16px 14px;cursor:pointer}
+  body:not(.mode-no) .care-check{display:none}
+  .care-check input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--gold);cursor:pointer}
+  .care-check b{display:block;font-size:16px;line-height:1.4}
+  .care-check small{display:block;font-size:13px;opacity:.85;margin-top:2px}
+  .care-check:has(input:checked){background:var(--gold);color:var(--forest);border-style:solid}
+  .care-check:has(input:focus-visible){outline:3px solid #fff;outline-offset:2px}
   .field label em{font-style:normal;color:var(--gold)}
   .field .opt-label{font-weight:500;opacity:.7;font-size:12.5px}
   .field input[type=date]{min-height:52px;-webkit-appearance:none;appearance:none}
@@ -469,9 +476,9 @@
         </button>
         <button type="button" class="choice" data-path="no">
           <span class="c-ans">아니요, 사용하지 않아요</span>
-          <span class="c-ben">이번에 가입하시면</span>
-          <span class="c-big display">케어포 6개월<small> 무료</small></span>
-          <span class="c-go">무료 이용권 받기 →</span>
+          <span class="c-ben">케어포를 안 쓰셔도 괜찮아요</span>
+          <span class="c-big display">이루리 수업 신청</span>
+          <span class="c-go">수업 신청하러 가기 →</span>
         </button>
       </div>
       <div class="region" id="region">
@@ -580,9 +587,14 @@
 
  <div class="path" id="pathNo" hidden>
   <div class="section-title">
-    <span class="tag">신규 가입 기관 전용</span>
-    <h2 class="display">케어포를 6개월 동안<br>무료로 써 보세요</h2>
-    <p>이번 행사에서 케어포에 새로 가입하시는 기관께 드립니다</p>
+    <span class="tag">수업 신청</span>
+    <h2 class="display">케어포를 안 쓰셔도<br>이루리 수업을 진행해요</h2>
+    <p>아래 신청서에 원하시는 날짜를 적어 주시면 담당자가 연락드려요</p>
+  </div>
+  <div class="section-title">
+    <span class="tag">함께 드리는 혜택</span>
+    <h2 class="display">케어포 6개월 무료 이용권</h2>
+    <p>관심 있으시면 신청서에서 체크만 해 주세요</p>
   </div>
   <div class="compare">
     <div class="cmp plain"><div class="w">직접 가입하면</div><div class="v display">1개월 무료</div><div class="s">나머지 5개월은<br><b>165,000원</b> 내야 해요</div></div>
@@ -604,7 +616,7 @@
       <b>케어포 6개월 무료 이용권</b>
       <ul>
         <li>이번에 새로 가입하는 기관이라면 누구나</li>
-        <li>신청서만 남겨 주시면 담당자가 가입을 도와드려요</li>
+        <li>신청서에 관심 있다고 체크하시면 담당자가 안내해 드려요</li>
         <li>가입 후 6개월 동안 이용료가 들지 않아요</li>
       </ul>
     </div>
@@ -633,14 +645,18 @@
         <label for="phone">프로그램 담당자 연락처 <em>*</em></label>
         <input id="phone" class="req" type="tel" inputmode="tel" placeholder="010-1234-5678" autocomplete="tel">
       </div>
-      <div class="field yes-only">
+      <div class="field">
         <label for="date1">희망 행사 날짜 <em>*</em></label>
         <input id="date1" class="req" type="date">
       </div>
-      <div class="field yes-only">
+      <div class="field">
         <label for="date2">2순위 날짜 <span class="opt-label">(선택)</span></label>
         <input id="date2" type="date">
       </div>
+      <label class="care-check" for="careInterest">
+        <input type="checkbox" id="careInterest">
+        <span><b>케어포 6개월 이용권에 관심이 있습니다</b><small>체크하시면 담당자가 함께 안내해 드려요 (선택)</small></span>
+      </label>
     </div>
     <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="missing" id="missing"></p>
@@ -662,6 +678,7 @@
       <li class="yes-only">제품 재고 상황에 따라 선물 구성이 변경될 수 있습니다.</li>
       <li class="yes-only">수업료 면제 or 선물은 행사 당일 1회에 한합니다.</li>
       <li class="yes-only">무료 수업과 선물은 둘 중 하나만 선택하실 수 있습니다.</li>
+      <li class="no-only">수업 날짜는 담당자가 확인한 뒤 확정됩니다.</li>
       <li class="no-only">케어포 6개월 무료 이용권은 이번 행사를 통해 새로 가입하는 기관에 한합니다.</li>
       <li>문의: 이루리 실버 아카데미 담당자 <span class="phone-text"></span></li>
     </ul>
@@ -713,13 +730,13 @@
   const barPick = $("barPick");
   const missing = $("missing");
   const LABELS_YES = {center:"센터 이름", addr:"센터 주소", phone:"프로그램 담당자 연락처", date1:"희망 행사 날짜"};
-  const LABELS_NO  = {center:"센터 이름", addr:"센터 주소", phone:"프로그램 담당자 연락처"};
+  const LABELS_NO  = LABELS_YES;
   let picked = null;
-  let mode = null; // "yes" = 케어포 사용 중, "no" = 미사용(신규 가입)
+  let mode = null; // "yes" = 케어포 사용 중, "no" = 미사용(수업 신청)
 
   const STEPS = {
     yes: ["혜택 고르기", "신청서 적기", "제출하기"],
-    no:  ["신청서 적기", "제출하기", "가입 안내 받기"]
+    no:  ["신청서 적기", "제출하기", "담당자 연락 받기"]
   };
   function setMode(m){
     mode = m;
@@ -729,7 +746,7 @@
     $("pathYes").hidden = m !== "yes";
     $("pathNo").hidden = m !== "no";
     $("apply").hidden = false;
-    $("applyTitle").textContent = m === "yes" ? "1분 신청" : "무료 이용권 신청";
+    $("applyTitle").textContent = m === "yes" ? "1분 신청" : "이루리 수업 신청";
     $("applyLead").textContent = m === "yes" ? "고르고, 적고, 제출하면 끝!" : "적어서 제출해 주시면 담당자가 연락드려요";
     $("steps").innerHTML = STEPS[m].map((t, i) => `<div class="step"><b>${i + 1}</b>${t}</div>`).join("");
     bar.classList.toggle("show", m === "yes" && !!picked);
@@ -795,12 +812,17 @@
   submitBtn.addEventListener("click", async () => {
     if(sending || submitBtn.disabled) return;
     const v = id => $(id).value.trim();
+    const care = mode === "no" ? ($("careInterest").checked ? "관심 있음" : "체크 안 함") : "";
+    const when = fmtDate(v("date1")) + (v("date2") ? " / 2순위 " + fmtDate(v("date2")) : "");
+    // 미사용 기관: 예전 GAS 코드는 날짜·관심 칸이 없어서 주소 앞에도 함께 적어 보냅니다
+    const note = [region, ...(mode === "no" ? ["수업 신청", "희망 " + when, "케어포 이용권 " + care] : [])].filter(Boolean).join(" · ");
     const data = {
       type: mode,
-      center: v("center"), addr: (region ? "[" + region + "] " : "") + v("addr"), manager: v("manager"), phone: v("phone"),
+      center: v("center"), addr: (note ? "[" + note + "] " : "") + v("addr"), addrOnly: (region ? "[" + region + "] " : "") + v("addr"), manager: v("manager"), phone: v("phone"),
       region: region || "",
-      date1: mode === "yes" ? fmtDate(v("date1")) : "",
-      date2: mode === "yes" ? fmtDate(v("date2")) : "",
+      date1: fmtDate(v("date1")),
+      date2: fmtDate(v("date2")),
+      care: care,
       gift: mode === "yes" ? (picked || "") : "",
       website: v("website")
     };
@@ -832,12 +854,13 @@
 
   function showDone(d){
     const rows = [["센터", d.center], ["연락처", d.phone]];
-    if(d.type === "yes"){ rows.push(["희망 날짜", d.date1 + (d.date2 ? " / " + d.date2 : "")]); rows.push(["선택 혜택", d.gift]); }
-    else rows.push(["신청", "케어포 6개월 무료 이용권"]);
+    rows.push(["희망 날짜", d.date1 + (d.date2 ? " / " + d.date2 : "")]);
+    if(d.type === "yes") rows.push(["선택 혜택", d.gift]);
+    else { rows.push(["신청", "이루리 수업"]); if(d.care === "관심 있음") rows.push(["케어포 이용권", "관심 있음"]); }
     const sum = $("doneSum");
     sum.innerHTML = "";
     rows.forEach(([k, val]) => { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = val; sum.append(dt, dd); });
-    $("doneMsg").textContent = d.type === "yes" ? "담당자가 날짜를 확인한 뒤 연락드리겠습니다." : "담당자가 케어포 가입을 도와드리러 연락드리겠습니다.";
+    $("doneMsg").textContent = "담당자가 날짜를 확인한 뒤 연락드리겠습니다.";
     $("apply").classList.add("sent");
     $("done").hidden = false;
     document.querySelectorAll(".choice").forEach(c => c.disabled = true);
