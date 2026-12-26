@@ -463,7 +463,7 @@
   .btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:900;font-size:17px;padding:16px 8px;border-radius:14px}
   .btn.sms{background:var(--gold);color:var(--forest)}
   .btn.tel{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
-  .btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+  /* 덜 적었을 때도 눌러야 빠진 곳으로 안내하므로 클릭을 막지 않습니다 */
   .hint{position:relative;text-align:center;font-size:13px;opacity:.75;margin-top:12px}
   .hint a{color:#fff}
   .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
