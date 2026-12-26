@@ -107,6 +107,9 @@
   .c-ans::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;margin-right:8px;vertical-align:-2px}
   .choice.on .c-ans::before{background:var(--forest);box-shadow:inset 0 0 0 3px var(--gold)}
   .c-ben{font-size:13.5px;opacity:.85;margin-top:6px}
+  .c-tag{display:inline-block;background:var(--gold);color:var(--forest);font-weight:900;font-size:12.5px;line-height:1;padding:4px 9px;border-radius:999px;margin-right:7px}
+  .c-ben:has(.c-tag){opacity:1}
+  .choice.on .c-tag{background:var(--forest);color:#fff}
   .c-big{font-size:30px;line-height:1.15;color:var(--gold)}
   .c-big small{font-size:.55em;color:#fff;margin-left:2px}
   .choice.on .c-big,.choice.on .c-big small{color:var(--forest)}
@@ -500,7 +503,7 @@
         </button>
         <button type="button" class="choice" data-path="no">
           <span class="c-ans">아니요, 사용하지 않아요</span>
-          <span class="c-ben">가입하시면 행사를 진행할 수 있어요</span>
+          <span class="c-ben"><b class="c-tag">이루리 혜택</b>이루리를 통해 가입하시면</span>
           <span class="c-big display">케어포 6개월<small> 무료</small></span>
           <span class="c-go">가입하고 행사 신청하기 →</span>
         </button>
@@ -622,7 +625,7 @@
   </ol>
   <div class="section-title">
     <span class="tag">함께 드리는 혜택</span>
-    <h2 class="display">케어포 6개월 무료 이용권</h2>
+    <h2 class="display">이루리 혜택, 케어포 6개월 무료</h2>
     <p>관심 있으시면 신청서에서 체크만 해 주세요</p>
   </div>
   <div class="compare">
