@@ -236,12 +236,12 @@
   .gb-stage{position:relative;height:320px;margin-top:18px;border-radius:24px;overflow:hidden;
     background:radial-gradient(circle at 50% 42%,#fffbe9 0,#ffe19a 36%,var(--gold) 80%);box-shadow:0 14px 34px rgba(15,58,32,.14)}
   .gb-box{position:absolute;left:50%;bottom:0;width:260px;height:320px;margin-left:-130px;transform-origin:50% 92%}
-  .gb-box.bump{animation:gbbump .45s ease-out}
+  .gb-box.bump{animation:gbbump .28s ease-out}
   @keyframes gbbump{30%{transform:scale(1.05,.95)}65%{transform:scale(.98,1.03)}}
   .gb-in{position:absolute;left:28px;right:28px;bottom:118px;height:22px;background:#0b2a17;border-radius:50%}
   .gb-box img{position:absolute;left:50%;bottom:112px;height:166px;width:auto;max-width:200px;object-fit:contain;filter:brightness(0);opacity:0;
-    transform:translate(-50%,120px) scale(.45);transition:transform .32s ease-in,opacity .12s linear .2s}
-  .gb-box img.on{opacity:1;transform:translate(-50%,0) scale(1);transition:transform .5s cubic-bezier(.2,1.5,.4,1) .3s,opacity .1s linear .3s}
+    transform:translate(-50%,120px) scale(.45);transition:transform .12s ease-in,opacity .05s linear .07s}
+  .gb-box img.on{opacity:1;transform:translate(-50%,0) scale(1);transition:transform .2s cubic-bezier(.2,1.5,.4,1) .09s,opacity .04s linear .09s}
   .gb-front{position:absolute;left:20px;right:20px;bottom:26px;height:104px;border-radius:6px 6px 14px 14px;z-index:3;
     background:linear-gradient(90deg,transparent 43%,var(--gold-2) 43%,var(--gold-2) 57%,transparent 57%),linear-gradient(#2f7a49,var(--forest));box-shadow:0 14px 20px rgba(80,50,0,.28)}
   .gb-front::before{content:"";position:absolute;left:-10px;right:-10px;top:-8px;height:26px;border-radius:7px;
@@ -615,7 +615,7 @@
   </section>
   <section class="gbox" id="gbox">
     <span class="tag">행사하는 모든 센터에 드려요</span>
-    <h2 class="display">행사 날, 기프트박스를 드려요!</h2>
+    <h2 class="display">수업 날, 기프트박스를 드려요!</h2>
     <div class="gb-stage" id="gbStage" role="img" aria-label="어떤 제품이 들어 있을지 모르는 기프트박스">
       <div class="gb-box" id="gbBox" aria-hidden="true">
         <span class="gb-in"></span>
@@ -703,10 +703,10 @@
     <span class="tag">꼭 확인하세요</span>
     <h2 class="display">케어포 가입 후<br>행사를 진행할 수 있어요</h2>
   </div>
-  <div class="join-alert"><b>⚠️ 케어포 가입 전에는 행사를 진행할 수 없어요</b>먼저 케어포에 가입하신 뒤 행사 날짜를 잡아 드려요</div>
+  <div class="join-alert"><b>⚠️ 케어포 가입 전에는 행사를 진행할 수 없어요</b>먼저 케어포에 가입하신 뒤 수업 날짜를 잡아 드려요</div>
   <ol class="join-flow">
     <li><i>1</i><div><b>케어포 가입</b><span>이루리를 통하면 6개월 무료예요</span></div></li>
-    <li><i>2</i><div><b>행사 날짜 정하기</b><span>가입이 끝나면 담당자와 날짜를 잡아요</span></div></li>
+    <li><i>2</i><div><b>수업 날짜 정하기</b><span>가입이 끝나면 담당자와 날짜를 잡아요</span></div></li>
     <li><i>3</i><div><b>수업 + 기프트박스</b><span>이루리 수업도 하고, 기프트박스도 전달해 드려요</span></div></li>
   </ol>
   <div class="section-title">
@@ -764,7 +764,7 @@
         <input id="phone" class="req" type="tel" inputmode="tel" placeholder="010-1234-5678" autocomplete="tel">
       </div>
       <div class="field yes-only">
-        <label for="date1">희망 행사 날짜 <em>*</em></label>
+        <label for="date1">희망 수업 날짜 <em>*</em></label>
         <input id="date1" class="req" type="date">
       </div>
       <div class="field yes-only">
@@ -794,10 +794,10 @@
     <ul>
       <li class="yes-only">행사 참여 및 혜택은 담당 직원을 통해 전달됩니다.</li>
       <li class="yes-only">제품 재고 상황에 따라 선물 구성이 변경될 수 있습니다.</li>
-      <li class="yes-only">수업료 면제 or 선물은 행사 당일 1회에 한합니다.</li>
+      <li class="yes-only">수업료 면제 or 선물은 수업 당일 1회에 한합니다.</li>
       <li class="yes-only">무료 수업과 선물은 둘 중 하나만 선택하실 수 있습니다.</li>
       <li class="no-only">대상웰라이프 행사는 케어포에 가입한 센터에서만 진행할 수 있습니다.</li>
-      <li class="no-only">행사 날짜는 케어포 가입 후 담당자와 정합니다.</li>
+      <li class="no-only">수업 날짜는 케어포 가입 후 담당자와 정합니다.</li>
       <li class="no-only">케어포 6개월 무료 이용권은 이번 행사를 통해 새로 가입하는 기관에 한합니다.</li>
       <li>기프트박스는 행사를 진행하는 센터에 드리며, 제품은 행사마다 다릅니다.</li>
       <li>문의: 이루리 실버 아카데미 담당자 <span class="phone-text"></span></li>
@@ -849,14 +849,14 @@
   const bar = $("bar");
   const barPick = $("barPick");
   const missing = $("missing");
-  const LABELS_YES = {center:"센터 이름", addr:"센터 주소", phone:"프로그램 담당자 연락처", date1:"희망 행사 날짜"};
+  const LABELS_YES = {center:"센터 이름", addr:"센터 주소", phone:"프로그램 담당자 연락처", date1:"희망 수업 날짜"};
   const LABELS_NO  = {center:"센터 이름", addr:"센터 주소", phone:"프로그램 담당자 연락처"};
   let picked = null;
   let mode = null; // "yes" = 케어포 사용 중, "no" = 미가입(가입 후 행사)
 
   const STEPS = {
     yes: ["혜택 고르기", "신청서 적기", "제출하기"],
-    no:  ["신청서 적기", "케어포 가입", "행사 날짜 정하기"]
+    no:  ["신청서 적기", "케어포 가입", "수업 날짜 정하기"]
   };
   function setMode(m){
     mode = m;
@@ -973,13 +973,13 @@
 
   function showDone(d){
     const rows = [["센터", d.center], ["연락처", d.phone]];
-    rows.push([d.type === "yes" ? "희망 날짜" : "행사 날짜", d.date1 + (d.date2 ? " / " + d.date2 : "")]);
+    rows.push([d.type === "yes" ? "희망 날짜" : "수업 날짜", d.date1 + (d.date2 ? " / " + d.date2 : "")]);
     if(d.type === "yes") rows.push(["선택 혜택", d.gift]);
     else { rows.push(["신청", "케어포 가입 후 행사 진행"]); if(d.care === "관심 있음") rows.push(["케어포 이용권", "관심 있음"]); }
     const sum = $("doneSum");
     sum.innerHTML = "";
     rows.forEach(([k, val]) => { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = val; sum.append(dt, dd); });
-    $("doneMsg").textContent = d.type === "yes" ? "담당자가 날짜를 확인한 뒤 연락드리겠습니다." : "담당자가 연락드려 케어포 가입부터 행사 날짜까지 안내해 드리겠습니다.";
+    $("doneMsg").textContent = d.type === "yes" ? "담당자가 날짜를 확인한 뒤 연락드리겠습니다." : "담당자가 연락드려 케어포 가입부터 수업 날짜까지 안내해 드리겠습니다.";
     $("apply").classList.add("sent");
     $("done").hidden = false;
     document.querySelectorAll(".choice").forEach(c => c.disabled = true);
@@ -1016,7 +1016,7 @@
     };
     new IntersectionObserver(es => {
       clearInterval(timer);
-      if (es[es.length - 1].isIntersecting) timer = setInterval(next, 1600);
+      if (es[es.length - 1].isIntersecting) timer = setInterval(next, 480);
     }).observe(box);
   })();
 </script>
