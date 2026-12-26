@@ -468,7 +468,12 @@
   .hint a{color:#fff}
   .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
   .btn.submit{position:relative;width:100%;margin-top:14px;border:0;cursor:pointer;font-family:inherit;background:var(--gold);color:var(--forest);font-size:18px;padding:18px}
-  .btn.submit:disabled{opacity:.4;cursor:not-allowed}
+  .btn.submit.off{opacity:.45}
+  .chosen.warn{background:#fff1ec;color:#b93815;border:2px solid #ef6a3a}
+  .pick-warn{margin-top:14px;padding:14px;border-radius:14px;text-align:center;font-weight:900;font-size:17px;word-break:keep-all;background:#fff1ec;color:#b93815;border:2px solid #ef6a3a}
+  .gifts.need .gift{animation:need .5s ease-in-out 3}
+  @keyframes need{50%{box-shadow:0 0 0 6px rgba(239,106,58,.55)}}
+  @media (prefers-reduced-motion:reduce){.gifts.need .gift{animation:none}}
   .btn.submit.loading{opacity:.75;cursor:wait}
   .status{position:relative;min-height:20px;margin-top:10px;text-align:center;font-size:14px;font-weight:700}
   .status.err{color:#ffb4a6}
@@ -676,6 +681,7 @@
   </div>
   <p class="cases-pick">아래 카드 중 하나를 눌러 골라 주세요 👇</p>
 
+  <p class="pick-warn" id="pickWarn" role="alert" hidden>⚠️ 혜택을 하나 골라 주셔야 신청서를 제출할 수 있어요</p>
   <div class="gifts">
     <!-- 선물 1 -->
     <article class="gift pk pk-free" data-label="선물 01 · 이루리 수업료 1회 면제" data-short="수업료 1회 면제">
@@ -783,7 +789,7 @@
     </div>
     <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="missing" id="missing"></p>
-    <button type="button" class="btn submit" id="submitBtn" disabled>📨 신청서 제출하기</button>
+    <button type="button" class="btn submit" id="submitBtn" aria-disabled="true">📨 신청서 제출하기</button>
     <p class="status" id="status" role="status" aria-live="polite"></p>
     <p class="hint">문의 <a id="telLink" href="#"><span class="phone-plain"></span></a> · 담당 강사님께 직접 말씀하셔도 됩니다</p>
     <div class="done" id="done" hidden>
@@ -911,14 +917,16 @@
 
   function refresh(){
     const v = id => $(id).value.trim();
-    if(!mode) return;
+    if(!mode) return false;
     const LABELS = mode === "yes" ? LABELS_YES : LABELS_NO;
     const lack = [];
     if(mode === "yes" && !picked) lack.push("혜택 선택");
     Object.keys(LABELS).forEach(id => { if(!v(id)) lack.push(LABELS[id]); });
     missing.textContent = lack.length ? "아직 비어 있어요: " + lack.join(", ") : "";
 
-    submitBtn.disabled = lack.length > 0;
+    submitBtn.classList.toggle("off", lack.length > 0);
+    submitBtn.setAttribute("aria-disabled", lack.length > 0);
+    return lack.length === 0;
   }
   document.querySelectorAll(".form input").forEach(i => i.addEventListener("input", refresh));
   document.querySelectorAll(".form input").forEach(i => i.addEventListener("change", refresh));
@@ -927,15 +935,32 @@
     g.classList.add("on");
     picked = g.dataset.label;
     chosen.textContent = "🎁 " + picked;
+    chosen.classList.remove("warn");
     chosen.classList.add("set");
+    $("pickWarn").hidden = true;
     barPick.textContent = g.dataset.label.split(" · ")[0] + " · " + g.dataset.short;
     bar.classList.add("show");
     refresh();
   }));
+  // 덜 적은 채 제출을 누르면 보내지 않고, 빠진 곳으로 데려갑니다 (혜택이 먼저)
+  function showLack(){
+    if(mode === "yes" && !picked){
+      chosen.textContent = "⚠️ 혜택을 먼저 골라 주세요";
+      chosen.classList.add("warn");
+      $("pickWarn").hidden = false;
+      const g = document.querySelector(".gifts");
+      g.classList.remove("need"); void g.offsetWidth; g.classList.add("need");
+      window.scrollTo({top: $("pickWarn").getBoundingClientRect().top + scrollY - 16, behavior: "smooth"});
+      return;
+    }
+    const id = Object.keys(mode === "yes" ? LABELS_YES : LABELS_NO).find(k => !$(k).value.trim());
+    if(id) $(id).focus();
+  }
   // ── 제출 ──
   let sending = false;
   submitBtn.addEventListener("click", async () => {
-    if(sending || submitBtn.disabled) return;
+    if(sending) return;
+    if(!refresh()){ showLack(); return; }
     const v = id => $(id).value.trim();
     const care = mode === "no" ? ($("careInterest").checked ? "관심 있음" : "체크 안 함") : "";
     // 미사용 기관: 예전 GAS 코드는 관심 칸이 없어서 주소 앞에도 함께 적어 보냅니다
