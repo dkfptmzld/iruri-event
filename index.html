@@ -233,20 +233,31 @@
   .gbox{margin-top:44px;text-align:center}
   .gbox .tag{display:inline-block;font-size:13px;font-weight:900;letter-spacing:1px;color:var(--gold-ink);background:var(--gold-2);padding:4px 12px;border-radius:999px}
   .gbox h2{font-size:clamp(26px,6.6vw,38px);color:var(--forest);line-height:1.25;margin-top:10px}
-  .gb-stage{position:relative;height:270px;margin-top:18px;border-radius:24px;overflow:hidden;
-    background:radial-gradient(circle at 50% 46%,#fffbe9 0,#ffe19a 34%,var(--gold) 78%);box-shadow:0 14px 34px rgba(15,58,32,.14)}
-  .gb-stage::after{content:"";position:absolute;left:50%;bottom:34px;width:min(78%,440px);height:34px;transform:translateX(-50%);border-radius:50%;background:rgba(80,50,0,.16)}
-  .gb-stage img{position:absolute;left:50%;top:50%;height:132px;width:auto;margin:0;filter:brightness(0);will-change:transform}
-  .gb-q{position:absolute;left:50%;top:47%;z-index:50;transform:translate(-50%,-50%);font-size:132px;line-height:1;color:#fff;
-    -webkit-text-stroke:3px var(--forest);text-shadow:0 6px 0 var(--forest),0 14px 26px rgba(0,0,0,.35);animation:gbq 1.8s ease-in-out infinite}
-  @keyframes gbq{50%{transform:translate(-50%,-56%) scale(1.06)}}
-  @media (prefers-reduced-motion:reduce){.gb-q{animation:none}}
-  @media (max-width:560px){.gb-stage{height:220px}.gb-stage img{height:92px}.gb-q{font-size:104px}}
+  .gb-stage{position:relative;height:320px;margin-top:18px;border-radius:24px;overflow:hidden;
+    background:radial-gradient(circle at 50% 42%,#fffbe9 0,#ffe19a 36%,var(--gold) 80%);box-shadow:0 14px 34px rgba(15,58,32,.14)}
+  .gb-box{position:absolute;left:50%;bottom:0;width:260px;height:320px;margin-left:-130px;transform-origin:50% 92%}
+  .gb-box.bump{animation:gbbump .45s ease-out}
+  @keyframes gbbump{30%{transform:scale(1.05,.95)}65%{transform:scale(.98,1.03)}}
+  .gb-in{position:absolute;left:28px;right:28px;bottom:118px;height:22px;background:#0b2a17;border-radius:50%}
+  .gb-box img{position:absolute;left:50%;bottom:112px;height:166px;width:auto;max-width:200px;object-fit:contain;filter:brightness(0);opacity:0;
+    transform:translate(-50%,120px) scale(.45);transition:transform .32s ease-in,opacity .12s linear .2s}
+  .gb-box img.on{opacity:1;transform:translate(-50%,0) scale(1);transition:transform .5s cubic-bezier(.2,1.5,.4,1) .3s,opacity .1s linear .3s}
+  .gb-front{position:absolute;left:20px;right:20px;bottom:26px;height:104px;border-radius:6px 6px 14px 14px;z-index:3;
+    background:linear-gradient(90deg,transparent 43%,var(--gold-2) 43%,var(--gold-2) 57%,transparent 57%),linear-gradient(#2f7a49,var(--forest));box-shadow:0 14px 20px rgba(80,50,0,.28)}
+  .gb-front::before{content:"";position:absolute;left:-10px;right:-10px;top:-8px;height:26px;border-radius:7px;
+    background:linear-gradient(90deg,transparent 43%,#fff0c0 43%,#fff0c0 57%,transparent 57%),#3b8f58;box-shadow:0 4px 6px rgba(0,0,0,.18)}
+  .gb-q{position:absolute;left:0;right:0;bottom:148px;z-index:2;text-align:center;font-size:92px;line-height:1;color:#fff;
+    text-shadow:0 0 18px rgba(255,214,110,.9);animation:gbq 1.4s ease-in-out infinite}
+  @keyframes gbq{50%{transform:scale(1.1)}}
+  @media (prefers-reduced-motion:reduce){.gb-q,.gb-box.bump{animation:none}}
   .gb-cap{margin-top:12px;font-size:15px;color:var(--muted)}
   .gb-who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
   .gb-who div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 10px}
   .gb-who span{display:block;font-size:15px;font-weight:700;color:var(--muted)}
   .gb-who b{display:block;font-size:clamp(19px,5.2vw,25px);font-weight:900;color:var(--forest);line-height:1.3;margin-top:4px}
+
+  .gb-how{font-size:22px;color:var(--forest);margin-top:30px}
+  .gbox .join-flow{text-align:left}
 
   /* ───── 선물 고르기 ───── */
   .section-title{text-align:center;margin:52px 0 6px}
@@ -577,12 +588,24 @@
     <span class="tag">행사하는 모든 센터에 드려요</span>
     <h2 class="display">행사 날, 기프트박스를 드려요!</h2>
     <div class="gb-stage" id="gbStage" role="img" aria-label="어떤 제품이 들어 있을지 모르는 기프트박스">
-      <span class="gb-q display" aria-hidden="true">?</span>
+      <div class="gb-box" id="gbBox" aria-hidden="true">
+        <span class="gb-in"></span>
+        <span class="gb-q display">?</span>
+        <span class="gb-front"></span>
+      </div>
     </div>
     <p class="gb-cap">어떤 제품일까요? 제품은 행사마다 달라요</p>
     <div class="gb-who">
       <div><span>어르신</span><b>한 분당 1박스</b></div>
       <div><span>센터 관계자분들께도</span><b>기프트박스</b></div>
+    </div>
+    <div class="yes-only">
+      <h3 class="gb-how display">이렇게 진행돼요</h3>
+      <ol class="join-flow">
+        <li><i>1</i><div><b>신청서 작성</b><span>아래 신청서를 적어 보내 주세요</span></div></li>
+        <li><i>2</i><div><b>수업 일정 잡기</b><span>담당자가 연락드려 날짜를 정해요</span></div></li>
+        <li><i>3</i><div><b>수업 + 기프트박스</b><span>수업은 기존대로 하고, 기프트박스도 전달해 드려요</span></div></li>
+      </ol>
     </div>
   </section>
  <div class="path" id="pathYes" hidden>
@@ -654,7 +677,7 @@
   <ol class="join-flow">
     <li><i>1</i><div><b>케어포 가입</b><span>이루리를 통하면 6개월 무료예요</span></div></li>
     <li><i>2</i><div><b>행사 날짜 정하기</b><span>가입이 끝나면 담당자와 날짜를 잡아요</span></div></li>
-    <li><i>3</i><div><b>행사 진행</b><span>이루리 강사가 센터로 찾아가요</span></div></li>
+    <li><i>3</i><div><b>수업 + 기프트박스</b><span>이루리 수업도 하고, 기프트박스도 전달해 드려요</span></div></li>
   </ol>
   <div class="section-title">
     <span class="tag">함께 드리는 혜택</span>
@@ -946,29 +969,25 @@
   new IntersectionObserver(([e]) => { if(picked && mode === "yes") bar.classList.toggle("show", !e.isIntersecting); },{threshold:.2})
     .observe(document.getElementById("apply"));
 
-  // 기프트박스: 첫 화면 제품 사진을 검은 그림자로 바꿔 물음표 둘레를 돌립니다
+  // 기프트박스: 첫 화면 제품 사진을 검은 그림자로 바꿔 상자에서 하나씩 나오게 합니다
   (() => {
-    const stage = document.getElementById("gbStage");
+    const box = document.getElementById("gbBox"), q = box.querySelector(".gb-q");
     const items = [...document.querySelectorAll(".shelf img")].map(o => {
-      const im = new Image(); im.src = o.src; im.alt = ""; stage.appendChild(im); return im;
+      const im = new Image(); im.src = o.src; im.alt = ""; box.insertBefore(im, q); return im;
     });
-    const draw = t => {
-      const R = Math.min(stage.clientWidth * .36, 230);
-      items.forEach((im, i) => {
-        const a = t / 1100 + i * 2 * Math.PI / items.length, z = Math.cos(a);
-        im.style.transform = `translate(-50%,-50%) translate(${Math.sin(a) * R}px,${z * 16}px) scale(${.76 + z * .24})`;
-
-        im.style.zIndex = Math.round(20 + z * 10);
-      });
-    };
-    draw(300);
+    let n = 0, timer = 0;
+    items[0].classList.add("on");
     if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-    let on = false;
-    const loop = t => { if (!on) return; draw(t); requestAnimationFrame(loop); };
+    const next = () => {
+      items[n].classList.remove("on");
+      n = (n + 1) % items.length;
+      items[n].classList.add("on");
+      box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump");
+    };
     new IntersectionObserver(es => {
-      const v = es[es.length - 1].isIntersecting;
-      if (v && !on) { on = true; requestAnimationFrame(loop); } else if (!v) on = false;
-    }).observe(stage);
+      clearInterval(timer);
+      if (es[es.length - 1].isIntersecting) timer = setInterval(next, 1600);
+    }).observe(box);
   })();
 </script>
 </body>
